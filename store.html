@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المخازن  </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏗️</text></svg>">
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <div class="github-info">
+        <h3> نظام إدارة المخازنة</h3>
+        <p>تم انشاء هذا الموقع وتطويره بي واسطة محمد رشاد  | Hamo</p>
+    </div>
+     <a href="system.html" class="back">رجوع</a>
+    <div id="loginPage" class="login-container">
+        <h2 class="login-title">تسجيل الدخول  🔥</h2>
+       
+        <div class="form-group">
+            <label for="username">اسم المستخدم</label>
+            <input type="text" id="username" placeholder="أدخل اسم المستخدم">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" placeholder="أدخل كلمة المرور">
+        </div>
+        
+        
+        <div class="form-group">
+            <label for="storageUnit">المخزن</label>
+            <select id="storageUnit">
+                <!-- سيتم ملؤها بالبيانات -->
+            </select>
+        </div>
+       
+        <button class="btn btn-full" onclick="login()">تسجيل الدخول</button>
+        <p style="text-align: center; margin-top: 15px;">
+            ليس لديك حساب؟ 
+            <a href="#" onclick="showRegisterForm()" 
+                style="color: rgb(15, 143, 255);
+                text-shadow: 0 1 0 black;">إنشاء حساب جديد
+            </a>
+        </p>
+        
+        <div class="alert alert-info" style="margin-top: 20px;">
+            <strong>جميع الحقوق محفوظه لدي </strong><br>
+            محمد رشاد|: hamo<br>
+             
+        </div>
+    </div>
+
+    <div id="registerPage" class="login-container hidden">
+        <h2 class="login-title">إنشاء حساب جديد</h2>
+        <div class="form-group">
+            <label for="newUsername">اسم المستخدم</label>
+            <input type="text" id="newUsername" placeholder="اختر اسم المستخدم">
+        </div>
+        
+        <div class="form-group">
+            <label for="newPassword">كلمة المرور</label>
+            <input type="password" id="newPassword" placeholder="اختر كلمة المرور">
+        </div>
+       
+        <div class="form-group">
+            <label for="confirmPassword">تأكيد كلمة المرور</label>
+            <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور">
+        </div>
+      
+        <div class="form-group">
+            <label for="newStorageUnit">المخزن الافتراضي</label>
+            <select id="newStorageUnit">
+                <!-- سيتم ملؤها بالبيانات -->
+            </select>
+        </div>
+       
+        <div class="form-group" id="adminCheckboxContainer" style="display: none;">
+            <label>
+                <input type="checkbox" id="isAdmin"> منح صلاحيات المدير
+            </label>
+        </div>
+        <button class="btn btn-full" onclick="register()">إنشاء الحساب</button>
+        <p style="text-align: center; margin-top: 15px;">
+            لديك حساب بالفعل؟ <a href="#" onclick="showLoginForm()">تسجيل الدخول</a>
+        </p>
+    </div>
+
+    <div id="app" class="container hidden">
+        <header>
+            <div>
+                <h1>نظام إدارة المخازن  </h1>
+                <div class="subtitle" id="storageUnitName">المخزن: جاري التحميل...</div>
+            </div>
+            <div class="user-info">
+                <span id="currentUser">
+                    <span id="userDisplayName">مستخدم</span>
+                    <span id="adminBadge" class="admin-badge hidden">مدير</span>
+                </span>
+                <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('main')">الرئيسية</button>
+            <button class="tab" onclick="openTab('products')">المواد</button>
+            <button class="tab" onclick="openTab('additions')">الإضافات</button>
+            <button class="tab" onclick="openTab('withdrawals')">الصرف</button>
+            <button class="tab" onclick="openTab('inventory')">المخزون</button>
+            <button class="tab" onclick="openTab('reports')">التقارير</button>
+            <button class="tab" onclick="openTab('users')">المستخدمين</button>
+            <button class="tab" onclick="openTab('storage')" id="storageTab">إدارة المخازن</button>
+        </div>
+        
+        <div id="main" class="tab-content active">
+            <h2>لوحة التحكم الرئيسية</h2>
+            
+            <input type="text" class="search-box" placeholder="ابحث عن مادة (مثال:كتاب )" onkeyup="searchProduct()" id="searchInput">
+            
+            <div class="card">
+                <div class="card-title">نتائج البحث</div>
+                <div id="searchResults">
+                    <p>اكتب اسم مادة في مربع البحث لعرض النتائج</p>
+                </div>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <div class="stat-label">عدد المواد</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalAdditions">0</div>
+                    <div class="stat-label">إجمالي الإضافات</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalWithdrawals">0</div>
+                    <div class="stat-label">إجمالي الصرف</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="lowStock">0</div>
+                    <div class="stat-label">مواد منخفضة</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">آخر الحركات</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>نوع الحركة</th>
+                            <th>المادة</th>
+                            <th>الكمية</th>
+                            <th>المخزن</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lastTransactions">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="products" class="tab-content">
+            <h2>إدارة المواد</h2>
+            
+            <div class="alert alert-info">
+                هنا يمكنك إضافة وتعديل وحذف المواد في المخازن
+            </div>
+            
+            <div class="card">
+                <div class="card-title">إضافة مادة جديدة</div>
+                <div class="form-group">
+                    <label for="productName">اسم المادة</label>
+                    <input type="text" id="productName" placeholder="مثال:    ">
+                </div>
+                <div class="form-group">
+                    <label for="productUnit">الوحدة</label>
+                    <select id="productUnit">
+                        <option value="كجم">كجم</option>
+                        <option value="شيكارة">شيكارة</option>
+                        <option value="طن">طن</option>
+                        <option value="متر">متر</option>
+                        <option value="متر مكعب">متر مكعب</option>
+                        <option value="لتر">لتر</option>
+                        <option value="علبة">علبة</option>
+                        <option value="كيس">كيس</option>
+                        <option value="قطعة">قطعة</option>
+                        <option value="اقلام">اقلام</option>
+                        <option value="كتب">كتب</option>
+                        <option value="وحده">وحده</option>
+                        <option value="اخري">اخري</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productMinStock">حد إعادة الطلب</label>
+                    <input type="number" id="productMinStock" placeholder="الحد الأدنى للمخزون">
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">الفئة</label>
+                    <select id="productCategory">
+                        <option value="مواد بناء">مواد بناء</option>
+                        <option value="دهانات">دهانات</option>
+                        <option value="أدوات">أدوات</option>
+                        <option value="كهرباء">كهرباء</option>
+                        <option value="سباكة">سباكة</option>
+                        <option value="مواد مكتبيه">مواد مكتبيه</option>
+                        <option value="مواد تالفه">مواد تالفه</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productNotes">ملاحظات</label>
+                    <input type="text" id="productNotes" placeholder="ملاحظات إضافية">
+                </div>
+                <button class="btn btn-success" onclick="addProduct()"><i class="fas fa-plus"></i> إضافة المادة</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">قائمة المواد</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم المادة</th>
+                            <th>الوحدة</th>
+                            <th>الفئة</th>
+                            <th>حد الطلب</th>
+                            <th>ملاحظات</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="additions" class="tab-content">
+            <h2>سجل الإضافات</h2>
+            
+            <div class="card">
+                <div class="card-title">تسجيل إضافة جديدة</div>
+                <div class="form-group">
+                    <label for="addDate">التاريخ</label>
+                    <input type="date" id="addDate">
+                </div>
+                <div class="form-group">
+                    <label for="addStorage">المخزن</label>
+                    <select id="addStorage">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="addProduct">المادة</label>
+                    <select id="addProduct">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="addQuantity">الكمية</label>
+                    <input type="number" id="addQuantity" placeholder="الكمية المضافة">
+                </div>
+                <div class="form-group">
+                    <label for="addPrice">سعر الوحدة</label>
+                    <input type="number" id="addPrice" placeholder="سعر الوحدة">
+                </div>
+                <div class="form-group">
+                    <label for="addSupplier">المورد</label>
+                    <input type="text" id="addSupplier" placeholder="اسم المورد">
+                </div>
+                <div class="form-group">
+                    <label for="addDoc">رقم المستند</label>
+                    <input type="text" id="addDoc" placeholder="رقم المستند">
+                </div>
+                <button class="btn btn-success" onclick="addAddition()"><i class="fas fa-plus"></i> تسجيل الإضافة</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">سجل الإضافات</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>المخزن</th>
+                            <th>المادة</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>القيمة</th>
+                            <th>المورد</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="additionsList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="withdrawals" class="tab-content">
+            <h2>سجل الصرف</h2>
+            
+            <div class="card">
+                <div class="card-title">تسجيل صرف جديد</div>
+                <div class="form-group">
+                    <label for="withdrawDate">التاريخ</label>
+                    <input type="date" id="withdrawDate">
+                </div>
+                <div class="form-group">
+                    <label for="withdrawStorage">المخزن</label>
+                    <select id="withdrawStorage">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawProduct">المادة</label>
+                    <select id="withdrawProduct">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="withdrawQuantity">الكمية</label>
+                    <input type="number" id="withdrawQuantity" placeholder="الكمية المصروفة">
+                </div>
+                <div class="form-group">
+                    <label for="withdrawReceiver">المستلم/المشروع</label>
+                    <input type="text" id="withdrawReceiver" placeholder="اسم المستلم أو المشروع">
+                </div>
+                <div class="form-group">
+                    <label for="withdrawDoc">رقم المستند</label>
+                    <input type="text" id="withdrawDoc" placeholder="رقم المستند">
+                </div>
+                <button class="btn btn-success" onclick="addWithdrawal()"><i class="fas fa-plus"></i> تسجيل الصرف</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">سجل الصرف</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>المخزن</th>
+                            <th>المادة</th>
+                            <th>الكمية</th>
+                            <th>المستلم</th>
+                            <th>رقم المستند</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="withdrawalsList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="inventory" class="tab-content">
+            <h2>تقارير المخزون</h2>
+            
+            <div class="card">
+                <div class="card-title">اختر المخزن لعرض تقريره</div>
+                <div class="form-group">
+                    <select id="inventoryStorage" onchange="updateInventory()">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">ملخص المخزون الحالي</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>الإضافات</th>
+                            <th>الصرف</th>
+                            <th>المتبقي</th>
+                            <th>حد الطلب</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventorySummary">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">المواد التي تحتاج إعادة طلب</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المادة</th>
+                            <th>المتبقي</th>
+                            <th>حد الطلب</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lowStockItems">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">إجراءات سريعة</div>
+                <button class="btn btn-full" onclick="printInventoryReport()"><i class="fas fa-print"></i> طباعة التقرير</button>
+                <button class="btn btn-full btn-success" onclick="exportData()"><i class="fas fa-download"></i> تصدير البيانات</button>
+            </div>
+        </div>
+        
+        <!-- قسم التقارير الجديد والمحسن -->
+        <div id="reports" class="tab-content">
+            <h2>التقارير والإحصائيات</h2>
+            
+            <div class="alert alert-info">
+                هنا يمكنك إنشاء تقارير مفصلة عن المخزون والحركات والإحصائيات
+            </div>
+            
+            <div class="card">
+                <div class="card-title">خيارات التقارير</div>
+                <div class="report-options">
+                    <div class="report-card" onclick="generateReport('inventory')">
+                        <div class="report-icon"><i class="fas fa-boxes"></i></div>
+                        <div class="report-title">تقرير المخزون</div>
+                        <div class="report-description">عرض حالة المخزون الحالي لجميع المواد</div>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('movements')">
+                        <div class="report-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="report-title">تقرير الحركات</div>
+                        <div class="report-description">سجل كامل للإضافات والصرفيات</div>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('lowstock')">
+                        <div class="report-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="report-title">المواد المنخفضة</div>
+                        <div class="report-description">المواد التي تحتاج إلى إعادة طلب</div>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('additions')">
+                        <div class="report-icon"><i class="fas fa-arrow-up"></i></div>
+                        <div class="report-title">تقرير الإضافات</div>
+                        <div class="report-description">تفصيل كامل لعمليات الإضافة</div>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('withdrawals')">
+                        <div class="report-icon"><i class="fas fa-arrow-down"></i></div>
+                        <div class="report-title">تقرير الصرف</div>
+                        <div class="report-description">تفصيل كامل لعمليات الصرف</div>
+                    </div>
+                    
+                    <div class="report-card" onclick="generateReport('financial')">
+                        <div class="report-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="report-title">تقرير مالي</div>
+                        <div class="report-description">تحليل القيمة المالية للمخزون</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">إعدادات التقرير</div>
+                <div class="form-group">
+                    <label for="reportStorage">اختر المخزن (اختياري)</label>
+                    <select id="reportStorage">
+                        <option value="">جميع المخازن</option>
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>نطاق التاريخ (اختياري)</label>
+                    <div class="date-range">
+                        <input type="date" id="reportDateFrom" placeholder="من تاريخ">
+                        <input type="date" id="reportDateTo" placeholder="إلى تاريخ">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reportFormat">تنسيق التقرير</label>
+                    <select id="reportFormat">
+                        <option value="print">طباعة</option>
+                        <option value="pdf">PDF (محاكاة)</option>
+                        <option value="excel">Excel (محاكاة)</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-success" onclick="generateCustomReport()"><i class="fas fa-cogs"></i> إنشاء تقرير مخصص</button>
+            </div>
+            
+            <div class="card no-print">
+                <div class="card-title">معاينة التقرير</div>
+                <div id="reportPreview" class="print-section">
+                    <!-- سيتم ملؤها بالبيانات -->
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="btn" onclick="printReportFromPreview()"><i class="fas fa-print"></i> طباعة التقرير</button>
+                    <button class="btn btn-success" onclick="exportReport()"><i class="fas fa-download"></i> تصدير التقرير</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="users" class="tab-content">
+            <h2>إدارة المستخدمين</h2>
+            
+            <div class="alert alert-info">
+                هذه الصفحة متاحة فقط للمديرين
+            </div>
+            
+            <div class="card">
+                <div class="card-title">المستخدمون الحاليون</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم المستخدم</th>
+                            <th>المخزن الافتراضي</th>
+                            <th>صلاحية المدير</th>
+                            <th>تاريخ التسجيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="storage" class="tab-content">
+            <h2>إدارة المخازن</h2>
+            
+            <div class="alert alert-info">
+                هذه الصفحة متاحة فقط للمديرين
+            </div>
+            
+            <div class="card">
+                <div class="card-title">إضافة مخزن جديد</div>
+                <div class="form-group">
+                    <label for="storageName">اسم المخزن</label>
+                    <input type="text" id="storageName" placeholder="مثال: مخزن أكتوبر">
+                </div>
+                <div class="form-group">
+                    <label for="storageLocation">الموقع</label>
+                    <input type="text" id="storageLocation" placeholder="موقع المخزن">
+                </div>
+                <div class="form-group">
+                    <label for="storageManager">المسؤول</label>
+                    <input type="text" id="storageManager" placeholder="اسم مسؤول المخزن">
+                </div>
+                <div class="form-group">
+                    <label for="storagePhone">هاتف المخزن</label>
+                    <input type="text" id="storagePhone" placeholder="هاتف الاتصال">
+                </div>
+                <button class="btn btn-success" onclick="addStorage()"><i class="fas fa-plus"></i> إضافة المخزن</button>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">قائمة المخازن</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم المخزن</th>
+                            <th>الموقع</th>
+                            <th>المسؤول</th>
+                            <th>هاتف المخزن</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storageList">
+                        <!-- سيتم ملؤها بالبيانات -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تأكيد الحذف -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('deleteModal')">&times;</span>
+            <h3>تأكيد الحذف</h3>
+            <p id="deleteMessage">هل أنت متأكد من أنك تريد الحذف؟</p>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-full btn-danger" onclick="deleteItem()">نعم، احذف</button>
+                <button class="btn btn-full" onclick="closeModal('deleteModal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج التعديل -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editModal')">&times;</span>
+            <h3 id="editModalTitle">تعديل الصنف</h3>
+            <div id="editModalContent">
+                <!-- سيتم ملء المحتوى ديناميكيًا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج تغيير الصلاحيات -->
+    <div id="permissionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('permissionModal')">&times;</span>
+            <h3 id="permissionModalTitle">تغيير الصلاحيات</h3>
+            <div class="form-group">
+                <label for="userPermission">صلاحية المستخدم:</label>
+                <select id="userPermission">
+                    <option value="user">مستخدم عادي</option>
+                    <option value="admin">مدير</option>
+                </select>
+            </div>
+            <button class="btn btn-full btn-admin" onclick="saveUserPermission()"><i class="fas fa-save"></i> حفظ التغييرات</button>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+</body>
+</html>

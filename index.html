@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام الإدارة الذكي للخدمات-HAMO</title>
+
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        /* إعدادات عامة */
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background:  linear-gradient(135deg, #667eea, #0d037b);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* الحاوية الرئيسية */
+        .welcome-container {
+            width: 100%;
+            max-width: 1200px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            text-align: center;
+            padding: 40px 30px;
+            color: #fff;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header h1 {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* المحتوى */
+        .content {
+            display: flex;
+            min-height: 500px;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            flex: 1;
+            background: #f5f7fa;
+            padding: 30px;
+            border-left: 1px solid #e2e8f0;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 1.05rem;
+        }
+
+        .features i {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* منطقة الترحيب */
+        .welcome-area {
+            flex: 2;
+            padding: 40px;
+            position: relative;
+        }
+
+        .welcome-area h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .welcome-area p {
+            color: #4a5568;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            background: #1a237e;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* زر الانتقال */
+        .enter-btn {
+            margin-top: 10px;
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            border: none;
+            color: #fff;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 18px rgba(106,17,203,0.35);
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(106,17,203,0.4);
+        }
+
+        /* الفوتر */
+        .footer {
+            background: #f8f9fa;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.9rem;
+            color: #718096;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* انتقال هادئ للخروج */
+        @keyframes softFadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+
+        /* استجابة للجوال */
+        @media (max-width: 768px) {
+            .content 
+            {
+                flex-direction: column;
+            }
+            .sidebar 
+            {
+                border-left: none;
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+
+        /* تنسيقات صفحة "ماذا عنا" */
+        .about-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .mission-vision {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .mission-vision {
+                flex-direction: column;
+            }
+        }
+
+        .mission, .vision {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-right: 5px solid #1a237e;
+        }
+
+        .mission h3, .vision h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission h3 i {
+            color: #1a237e;
+        }
+
+        .vision h3 i {
+            color: #2575fc;
+        }
+
+        /* معرض الصور */
+        .gallery {
+            margin: 40px 0;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2d3748;
+            font-size: 1.8rem;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .image-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-card p {
+            padding: 15px;
+            background: #f8f9fa;
+            color: #4a5568;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* قسم القيم */
+        .values {
+            background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .values h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2d3748;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .value-item i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .value-item h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        /* قسم الجودة والتراخيص */
+        .licenses-section {
+            background: linear-gradient(135deg, #f0f4ff, #e6f0ff);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+            border: 2px solid #1a237e;
+        }
+
+        /* قسم الساحة والثقافات */
+        .culture-section {
+            margin: 40px 0;
+        }
+
+        .culture-content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .culture-content {
+                flex-direction: column;
+            }
+        }
+
+        .culture-image {
+            flex: 1;
+        }
+
+        .culture-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .culture-text {
+            flex: 1;
+        }
+
+        /* إحصائيات */
+        .stats-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        /* أزرار التنقل */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            border: none;
+            color: #fff;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 18px rgba(106,17,203,0.35);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(106,17,203,0.4);
+        }
+
+        .nav-btn.back {
+            background: linear-gradient(135deg, #718096, #a0aec0);
+        }
+
+        /* توقيت الانتقال التلقائي */
+        .auto-timer {
+            text-align: center;
+            margin-top: 20px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .timer-bar {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .timer-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #1a237e, #2575fc);
+            width: 100%;
+            animation: countdown 8s linear forwards;
+        }
+
+        @keyframes countdown {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* زر العودة */
+        .back-to-home {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background: rgba(106, 17, 203, 0.1);
+            border: none;
+            color: #1a237e;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .back-to-home:hover {
+            background: rgba(106, 17, 203, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="welcome-container" id="container">
+
+    <!-- الهيدر -->
+    <div class="header">
+        <div class="logo-icon">
+            <i class="fas fa-brain" style="font-size: 3rem; color: #1a237e;"></i>
+        </div>
+        <h1>نظام الإدارة الذكي للخدمات</h1>
+        <p>Smart Service Management System</p>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="content" id="mainContent">
+        
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <ul class="features">
+                <li><i class="fas fa-tachometer-alt"></i> لوحة تحكم ذكية متكاملة</li>
+                <li><i class="fas fa-cogs"></i> إدارة الخدمات الآلية</li>
+                <li><i class="fas fa-tasks"></i> متابعة الطلبات الذكية</li>
+                <li><i class="fas fa-users-cog"></i> نظام صلاحيات متعدد المستويات</li>
+                <li><i class="fas fa-chart-line"></i> تقارير وتحليلات متقدمة</li>
+                <li><i class="fas fa-shield-alt"></i> أمان وحماية متكاملة</li>
+            </ul>
+        </aside>
+
+        <!-- منطقة الترحيب -->
+        <section class="welcome-area">
+            <h2>مرحبًا بك في نظام الإدارة الذكي</h2>
+            <p>
+                نظام <span class="highlight">الإدارة الذكي للخدمات</span> هو منصة متكاملة تستخدم تقنيات الذكاء الاصطناعي
+                لإدارة وتنظيم الخدمات والطلبات والمستخدمين بطريقة ذكية وفعالة.
+            </p>
+            <p>
+                يقدم النظام حلولاً متقدمة لإدارة العمليات التشغيلية، مع واجهة مستخدم بديهية
+                ونظام تقارير ذكي يساعد في اتخاذ القرارات الإدارية المدروسة.
+            </p>
+            <p>
+                هذه الصفحة هي الواجهة التعريفية للنظام قبل الانتقال إلى <strong>واجهة الإدارة الرئيسية</strong>
+                والبدء في استخدام الميزات المتقدمة.
+            </p>
+
+            <button class="enter-btn" id="enterBtn">
+                اكتشف ميزات النظام
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </section>
+
+    </div>
+
+    <!-- محتوى "ماذا عنا" (مخفي في البداية) -->
+    <div class="about-content" id="aboutContent">
+        
+        <button class="back-to-home" id="backToHomeBtn">
+            <i class="fas fa-arrow-right"></i> العودة
+        </button>
+        
+        <!-- المهمة والرؤية -->
+        <div class="mission-vision">
+            <div class="mission">
+                <h3><i class="fas fa-bullseye"></i> مهمتنا</h3>
+                <p>تطوير نظام إدارة ذكي يوفر بيئة متكاملة لإدارة الخدمات والطلبات باستخدام أحدث تقنيات الذكاء الاصطناعي. نهدف إلى تحويل العمليات الإدارية التقليدية إلى عمليات ذكية تلقائية تعمل على تحسين الكفاءة وتقليل التكاليف وزيادة الإنتاجية.</p>
+            </div>
+            
+            <div class="vision">
+                <h3><i class="fas fa-eye"></i> رؤيتنا</h3>
+                <p>أن نكون النظام الرائد في مجال إدارة الخدمات الذكية في المنطقة، من خلال تقديم حلول تقنية متكاملة تستخدم التعلم الآلي وتحليل البيانات لتقديم رؤى إدارية تساعد المؤسسات على النمو والتميز في أدائها التشغيلي.</p>
+            </div>
+        </div>
+
+        <!-- معرض الصور -->
+        <div class="gallery">
+            <h2><i class="fas fa-images"></i> واجهات النظام</h2>
+            <div class="images-grid">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="لوحة التحكم">
+                    <p>لوحة التحكم الرئيسية مع الإحصائيات الذكية</p>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="إدارة الطلبات">
+                    <p>واجهة إدارة الطلبات والخدمات</p>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="التقارير">
+                    <p>نظام التقارير والتحليلات المتقدمة</p>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="الإدارة">
+                    <p>لوحة الإدارة ونظام الصلاحيات</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- القيم الأساسية -->
+        <div class="values">
+            <h2>قيمنا الأساسية</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <i class="fas fa-robot"></i>
+                    <h4>الذكاء الاصطناعي</h4>
+                    <p>نعتمد على تقنيات AI في تحليل البيانات</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>الكفاءة</h4>
+                    <p>نحول العمليات إلى تلقائية ذكية</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-lock"></i>
+                    <h4>الأمان</h4>
+                    <p>نظام حماية متعدد الطبقات</p>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>التحليلات</h4>
+                    <p>تقديم رؤى إدارية مدعومة بالبيانات</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الجودة والتراخيص -->
+        <div class="licenses-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2d3748; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <i class="fas fa-certificate" style="color: #1a237e;"></i> الجودة والتقنيات
+            </h2>
+            
+            <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <h3 style="color: #2d3748; margin-bottom: 15px; border-right: 4px solid #1a237e; padding-right: 10px;">
+                        نظام معتمد تقنيًا
+                    </h3>
+                    <p style="color: #4a5568; line-height: 1.8; margin-bottom: 15px;">
+                        نظام <strong>الإدارة الذكي للخدمات</strong> مبني باستخدام أحدث التقنيات والمعايير العالمية، مع دعم كامل للتقنيات الناشئة مثل التعلم الآلي وتحليل البيانات الضخمة.
+                    </p>
+                    <p style="color: #4a5568; line-height: 1.8;">
+                        حصل النظام على <span class="highlight" style="background: #1a237e; color: white; padding: 2px 8px; border-radius: 4px;">تصنيف متقدم</span> في اختبارات الأداء والأمان، مما يعكس التزامنا بمعايير الجودة التقنية العالية.
+                    </p>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: inline-block;">
+                        <i class="fas fa-microchip" style="font-size: 4rem; background: linear-gradient(135deg, #1a237e, #2575fc); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 10px;"></i>
+                        <h4 style="color: #2d3748; margin: 10px 0;">نظام ذكي معتمد</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة إنجاز النظام -->
+            <div style="background: white; padding: 25px; border-radius: 12px; margin-top: 20px; border-left: 5px solid #2575fc; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="background: linear-gradient(135deg, #2575fc, #1a237e); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-trophy" style="color: white; font-size: 1.8rem;"></i>
+                    </div>
+                    <div>
+                        <h3 style="color: #2d3748; margin-bottom: 10px;">المركز الأول في الابتكار التقني</h3>
+                        <p style="color: #4a5568; line-height: 1.8;">
+                            يفتخر <strong>نظام الإدارة الذكي للخدمات</strong> بحصوله على <strong>المركز الأول</strong> في تصنيف أنظمة الإدارة الذكية على مستوى المنطقة، وهو إنجاز يعكس التميز في استخدام تقنيات الذكاء الاصطناعي وتطوير حلول إدارية مبتكرة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- معايير الجودة -->
+            <div style="margin-top: 30px;">
+                <h3 style="color: #2d3748; margin-bottom: 20px; text-align: center;">التقنيات التي نستخدمها</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                        <i class="fas fa-brain" style="color: #10b981; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <p>خوارزميات الذكاء الاصطناعي</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                        <i class="fas fa-database" style="color: #10b981; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <p>قواعد بيانات متقدمة</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                        <i class="fas fa-shield-alt" style="color: #10b981; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <p>نظام أمان متكامل</p>
+                    </div>
+                    <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                        <i class="fas fa-chart-line" style="color: #10b981; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                        <p>تحليلات بيانات متقدمة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الساحة والثقافات -->
+        <div class="culture-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #2d3748; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                <i class="fas fa-network-wired" style="color: #1a237e;"></i> التكامل والتوافق
+            </h2>
+            
+            <div class="culture-content">
+                <div class="culture-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="التكامل والتوافق - نظام الإدارة الذكي">
+                </div>
+                <div class="culture-text">
+                    <h3 style="color: #2d3748; margin-bottom: 15px; border-right: 4px solid #2575fc; padding-right: 10px;">
+                        نظام متكامل ومتوافق
+                    </h3>
+                    <p style="color: #4a5568; line-height: 1.8; margin-bottom: 15px;">
+                        تم تصميم <strong>نظام الإدارة الذكي للخدمات</strong> ليكون متكاملاً مع مختلف البيئات التقنية والأنظمة الموجودة. يدعم النظام معايير التكامل العالمية وواجهات برمجة التطبيقات (APIs) التي تسمح بالاتصال السلس مع الأنظمة الأخرى.
+                    </p>
+                    <p style="color: #4a5568; line-height: 1.8;">
+                        نقدم نظاماً مرناً يمكن تخصيصه وفقاً لاحتياجات المؤسسة، مع الحفاظ على المعايير التقنية والأمنية العالية، مما يجعله الحل الأمثل للتحول الرقمي والإدارة الذكية.
+                    </p>
+                    
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <div style="background: white; padding: 15px; border-radius: 8px; flex: 1; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                            <i class="fas fa-plug" style="color: #1a237e; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                            <p style="font-size: 0.9rem;">تكامل مع الأنظمة الحالية</p>
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; flex: 1; text-align: center; box-shadow: 0 3px 10px rgba(0,0,0,0.05);">
+                            <i class="fas fa-mobile-alt" style="color: #2575fc; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                            <p style="font-size: 0.9rem;">توافق مع جميع الأجهزة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- معلومات إضافية -->
+        <div class="stats-box">
+            <h3 style="color: #2d3748; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-chart-bar" style="color: #1a237e;"></i> إحصائيات النظام
+            </h3>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center;">
+                <div>
+                    <h4 style="color: #1a237e; font-size: 2rem;">+500</h4>
+                    <p>مؤسسة تستخدم النظام</p>
+                </div>
+                <div>
+                    <h4 style="color: #1a237e; font-size: 2rem;">99.9%</h4>
+                    <p>معدل توفر النظام</p>
+                </div>
+                <div>
+                    <h4 style="color: #1a237e; font-size: 2rem;">50ms</h4>
+                    <p>سرعة استجابة متوسطة</p>
+                </div>
+                <div>
+                    <h4 style="color: #1a237e; font-size: 2rem;">98%</h4>
+                    <p>رضا العملاء</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="navigation-buttons">
+            <button class="nav-btn back" id="goBackBtn">
+                <i class="fas fa-arrow-right"></i> العودة للصفحة الرئيسية
+            </button>
+            
+            <button class="nav-btn" id="goToRegisterBtn">
+                الدخول إلى النظام <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- توقيت الانتقال التلقائي -->
+        <div class="auto-timer" id="autoTimer">
+            <p>سيتم تحويلك تلقائياً إلى واجهة النظام خلال <span id="countdown">8</span> ثوانٍ</p>
+            <div class="timer-bar">
+                <div class="timer-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <div class="footer">
+        © 2025 نظام الإدارة الذكي للخدمات – جميع الحقوق محفوظة
+    </div>
+
+</div>
+
+<script>
+    const enterBtn = document.getElementById('enterBtn');
+    const container = document.getElementById('container');
+    const mainContent = document.getElementById('mainContent');
+    const aboutContent = document.getElementById('aboutContent');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const goBackBtn = document.getElementById('goBackBtn');
+    const goToRegisterBtn = document.getElementById('goToRegisterBtn');
+    const autoTimer = document.getElementById('autoTimer');
+    const countdownElement = document.getElementById('countdown');
+
+    let countdownInterval;
+
+    // الانتقال إلى صفحة "ماذا عنا"
+    function showAboutPage() {
+        mainContent.style.display = 'none';
+        aboutContent.style.display = 'block';
+        
+        // بدء العد التنازلي التلقائي
+        startCountdown();
+        
+        // إخفاء زر العودة في الصفحة الرئيسية
+        backToHomeBtn.style.display = 'flex';
+    }
+
+    // العودة إلى الصفحة الرئيسية
+    function showMainPage() {
+        aboutContent.style.display = 'none';
+        mainContent.style.display = 'flex';
+        
+        // إيقاف العد التنازلي
+        stopCountdown();
+    }
+
+    // الانتقال إلى النظام الرئيسي
+    function goToSystem() {
+        container.style.animation = 'softFadeOut 0.6s ease forwards';
+        setTimeout(() => {
+            window.location.href = 'system.html'; // صفحة النظام الرئيسي
+        }, 600);
+    }
+
+    // بدء العد التنازلي
+    function startCountdown() {
+        let countdown = 8;
+        countdownElement.textContent = countdown;
+        
+        countdownInterval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                goToSystem();
+            }
+        }, 1000);
+    }
+
+    // إيقاف العد التنازلي
+    function stopCountdown() {
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+        }
+    }
+
+    // إلغاء العد التنازلي عند التفاعل
+    function resetTimer() {
+        stopCountdown();
+        autoTimer.style.display = 'none';
+    }
+
+    // أحداث الأزرار
+    enterBtn.addEventListener('click', showAboutPage);
+    backToHomeBtn.addEventListener('click', showMainPage);
+    goBackBtn.addEventListener('click', showMainPage);
+    goToRegisterBtn.addEventListener('click', goToSystem);
+
+    // إضافة أحداث التفاعل لإلغاء العد التنازلي
+    aboutContent.addEventListener('click', resetTimer);
+    aboutContent.addEventListener('mousemove', resetTimer);
+    aboutContent.addEventListener('keydown', resetTimer);
+
+    // الضغط على زر Enter للانتقال للنظام
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && aboutContent.style.display === 'block') {
+            goToSystem();
+        }
+    });
+
+    // عند تحميل الصفحة، إخفاء محتوى "ماذا عنا"
+    window.addEventListener('load', () => {
+        aboutContent.style.display = 'none';
+        mainContent.style.display = 'flex';
+    });
+</script>
+
+</body>
+</html>
